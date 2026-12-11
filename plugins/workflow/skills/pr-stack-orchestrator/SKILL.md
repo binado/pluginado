@@ -77,19 +77,29 @@ A PR may merge only when all three are true:
 2. CI is green on the latest commit.
 3. The user has given the green light for that PR in this conversation.
 
-Merge only the bottom-most open PR, so the user's approval covers exactly what merges. Use a squash merge with a conventional-commit subject that ends in the PR number:
+Prefer merging the whole stack in one go. If every PR in the stack meets all three conditions and the user has approved all of them, merge the top PR and let gh-stack merge the rest, which lands the stack in one operation:
+
+```sh
+gh stack merge <top-pr> --yes --squash
+```
+
+`gh stack merge` is all-or-nothing: if any PR in the set cannot merge, none do, so a single blocked PR never leaves the stack half-merged.
+
+If the stack cannot go in one go, because some PRs are still in review, failing, or not yet approved, merge only the bottom-most open PR, so the user's approval covers exactly what merges. Use a squash merge with a conventional-commit subject that ends in the PR number:
 
 ```sh
 gh pr merge <n> --squash --subject "<type>: <summary> (#<n>)" --body "<bullets>"
 ```
 
-Do not pass `--delete-branch` unless the user asks. Never use `gh stack merge` with a PR that is not the bottom one: it merges every unmerged PR below the target too.
+Then repeat for the next PR once it meets the conditions. Do not use `gh stack merge` with a target that leaves unapproved PRs below it, because it merges every unmerged PR below the target too.
 
-Record `merged` in `state.json`.
+Do not pass `--delete-branch` unless the user asks.
+
+Record `merged` in `state.json` for every PR that landed.
 
 ### 7. Rebase downstream and repeat
 
-After each merge, update everything above it. A squash merge creates a new commit on main, so a plain `git rebase main` would replay the merged commits. Rebase with `--onto` (see [references/stacking.md](references/stacking.md)). Where gh-stack is used, `gh stack sync --remote origin` does this for the whole stack. Then check that each downstream PR's base is `main` or its current parent branch, retargeting it with `gh pr edit <n> --base <branch>` if not.
+After a single-PR merge, update everything above it. After a whole-stack merge there is nothing left above to rebase, so skip this step. A squash merge creates a new commit on main, so a plain `git rebase main` would replay the merged commits. Rebase with `--onto` (see [references/stacking.md](references/stacking.md)). Where gh-stack is used, `gh stack sync --remote origin` does this for the whole stack. Then check that each downstream PR's base is `main` or its current parent branch, retargeting it with `gh pr edit <n> --base <branch>` if not.
 
 Rebasing rewrites the branch, so push with `--force-with-lease`. Only task branches are rewritten, never main.
 
