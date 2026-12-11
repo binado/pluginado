@@ -25,7 +25,7 @@ claude plugin add workflow@pluginado
 
 | Plugin | Contents |
 | --- | --- |
-| [workflow](plugins/workflow/README.md) | `handoff-read`, `handoff-write`, `to-issue`, `scratchpad` skills |
+| [workflow](plugins/workflow/README.md) | `handoff-read`, `handoff-write`, `to-issue`, `scratchpad`, `pr-stack-orchestrator` skills |
 | [healthy-repo](plugins/healthy-repo/README.md) | `create-readme`, `version-bump` skills |
 | [julia](plugins/julia/README.md) | `benchmark` skill |
 | [research](plugins/research/README.md) | `arxiv`, `latex`, `notebook` skills |
