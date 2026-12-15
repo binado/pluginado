@@ -1,1 +1,9 @@
-plugins/julia/.mcp.json
+{
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "mcpServers": {
+        "julia": {
+            "type": "stdio",
+            "command": "juliamcp"
+        }
+    }
+}

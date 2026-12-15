@@ -5,9 +5,11 @@
 
 """Scaffold a new plugin in this Claude Code marketplace.
 
-Creates plugins/<name>/ with both manifests (Claude Code and
-agent-plugins.org), a README with the install line, and registers the
-plugin in .claude-plugin/marketplace.json.
+Creates plugins/<name>/ with both manifests (Claude Code and the
+portable agent-plugins.org root manifest, which also carries Codex
+presentation metadata under extensions.com.openai), a README with the
+install line, and registers the plugin in both marketplace files
+(.claude-plugin/marketplace.json and .agents/plugins/marketplace.json).
 
 Usage:
     uv run scripts/create_plugin.py --name my-plugin --description "What it does."
@@ -145,6 +147,16 @@ def main() -> None:
     claude_manifest["license"] = "MIT"
 
     agent_manifest = {"$schema": AGENT_PLUGINS_SCHEMA, **claude_manifest}
+    # Codex presentation metadata lives under extensions.com.openai in the
+    # root manifest (the current portable format; no .codex-plugin overlay).
+    interface: dict = {
+        "displayName": " ".join(word.capitalize() for word in args.name.split("-")),
+        "shortDescription": args.description,
+    }
+    if owner:
+        interface["developerName"] = owner
+    interface["category"] = "Productivity"
+    agent_manifest["extensions"] = {"com.openai": {"interface": interface}}
 
     install_target = owner_repo(root, marketplace) or "<owner>/<repo>"
     readme = (
@@ -153,13 +165,12 @@ def main() -> None:
         f"/plugin install {args.name} --marketplace {install_target}\n```\n"
     )
 
-    # .claude-plugin and .codex-plugin manifests share the same content
-    # (root plugin.json adds "$schema"); readers only need name/version.
-    for manifest_dir in (".claude-plugin", ".codex-plugin"):
-        (plugin_dir / manifest_dir).mkdir(parents=True)
-        (plugin_dir / manifest_dir / "plugin.json").write_text(
-            json.dumps(claude_manifest, indent=4) + "\n", encoding="utf-8"
-        )
+    # Claude reads .claude-plugin/plugin.json; Codex and Antigravity read
+    # the root plugin.json (portable schema plus extensions.com.openai).
+    (plugin_dir / ".claude-plugin").mkdir(parents=True)
+    (plugin_dir / ".claude-plugin" / "plugin.json").write_text(
+        json.dumps(claude_manifest, indent=4) + "\n", encoding="utf-8"
+    )
     (plugin_dir / "plugin.json").write_text(
         json.dumps(agent_manifest, indent=4) + "\n", encoding="utf-8"
     )
@@ -172,6 +183,31 @@ def main() -> None:
         entries.append({"name": args.name, "source": source})
         marketplace_path.write_text(json.dumps(marketplace, indent=4) + "\n", encoding="utf-8")
         print(f"registered {args.name!r} in {marketplace_path}")
+
+    # Register in the Codex marketplace (.agents/plugins/marketplace.json)
+    # when the repo has one; its entry format differs from Claude's.
+    codex_marketplace_path = root / ".agents" / "plugins" / "marketplace.json"
+    if codex_marketplace_path.is_file():
+        codex_marketplace = json.loads(codex_marketplace_path.read_text(encoding="utf-8"))
+        codex_entries = codex_marketplace.get("plugins")
+        if isinstance(codex_entries, list) and not any(
+            e.get("name") == args.name for e in codex_entries
+        ):
+            codex_entries.append(
+                {
+                    "name": args.name,
+                    "source": {"source": "local", "path": source},
+                    "policy": {
+                        "installation": "AVAILABLE",
+                        "authentication": "ON_INSTALL",
+                    },
+                    "category": "Productivity",
+                }
+            )
+            codex_marketplace_path.write_text(
+                json.dumps(codex_marketplace, indent=4) + "\n", encoding="utf-8"
+            )
+            print(f"registered {args.name!r} in {codex_marketplace_path}")
 
     print(f"created {plugin_dir}")
     print("next steps:")

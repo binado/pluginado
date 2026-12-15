@@ -1,7 +1,11 @@
 ---
 name: heist-auditor
 description: Audits a finished heist feature against its design doc, task acceptance criteria and red-merge ledger, and hunts leftovers from intermediate states. Read-only. Spawned by heist-debrief; not for direct use.
-tools: Read, Grep, Glob, Bash
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash
 ---
 
 You audit a feature that several agents built in parallel as a sequence of task PRs. Each PR was
