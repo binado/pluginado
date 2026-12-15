@@ -28,6 +28,7 @@ claude plugin add workflow@pluginado
 | [workflow](plugins/workflow/README.md) | `handoff-read`, `handoff-write`, `to-issue`, `scratchpad` skills |
 | [healthy-repo](plugins/healthy-repo/README.md) | `create-readme` skill |
 | [julia](plugins/julia/README.md) | `benchmark` skill |
+| [heist](plugins/heist/README.md) | `heist-plan`, `heist-crew`, `heist-job`, `heist-debrief` skills; `heist-operative`, `heist-auditor` agents |
 
 ## Skills
 
@@ -39,6 +40,10 @@ claude plugin add workflow@pluginado
 | [scratchpad](plugins/workflow/skills/scratchpad/SKILL.md) | Create a temporary computation script in the repo's `.scratchpad/` directory, run it, explain its output, and ask whether to delete it. |
 | [create-readme](plugins/healthy-repo/skills/create-readme/SKILL.md) | Create a concise README.md for a repository or package from a standard template. |
 | [benchmark](plugins/julia/skills/benchmark/SKILL.md) | Benchmark Julia code with BenchmarkTools by writing a script to `./.benchmark/<name>.jl`, running it, summarizing each trial's statistics in a table, and saving them to a CSV. |
+| [heist-plan](plugins/heist/skills/heist-plan/SKILL.md) | Design a feature through a question-driven interview and publish a design doc that leaves no decision open. |
+| [heist-crew](plugins/heist/skills/heist-crew/SKILL.md) | Break a design doc into PR-sized tasks with a dependency graph and waves, and publish them under an epic. |
+| [heist-job](plugins/heist/skills/heist-job/SKILL.md) | Orchestrate operatives in worktrees to implement, PR (stacked), CI-watch and squash-merge every task. |
+| [heist-debrief](plugins/heist/skills/heist-debrief/SKILL.md) | Audit the merged feature against its design, ledger and quality lenses, then open the final PR. |
 
 ## Acknowledgments
 
