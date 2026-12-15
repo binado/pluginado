@@ -1,7 +1,7 @@
 {
     "name": "heist",
     "description": "Plan, break down, orchestrate and debrief a feature built as one atomic job of stacked PRs.",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": {
         "name": "binado"
     },

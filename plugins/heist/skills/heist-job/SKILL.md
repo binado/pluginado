@@ -23,8 +23,9 @@ Read before starting:
    (`git branch -r --list 'origin/heist/<slug>/*'`), PRs (`gh pr list --state all --search
    "head:heist/<slug>/"`) and stacks (`gh stack view --json`). Fix the table where it is stale.
    This makes the run resumable from a fresh session.
-3. **Set the run policy.** If the epic's Run policy section is unset, ask with one
-   `AskUserQuestion` call:
+3. **Set the run policy.** If the epic's Run policy section is unset, ask with
+   `AskUserQuestion` (Claude Code) or `request_user_input` (Codex), in calls of at most
+   three questions:
    - **Merge target:** integration branch `heist/<slug>` (Recommended: the default branch never
      sees intermediate states) or the default branch.
    - **Review rounds:** none (continuous flow), agent review after each wave, or agent review plus
@@ -54,7 +55,8 @@ Read before starting:
    instructions:
    - `pr-open` with green or explained-red CI: set `pr-open`, record the PR, and dispatch anything
      that is now ready through stacking.
-   - `blocked` on a design gap: ask the user with `AskUserQuestion`, record the answer as an
+   - `blocked` on a design gap: ask the user with `AskUserQuestion` (Claude Code) or
+     `request_user_input` (Codex), record the answer as an
      amendment in the design doc's decision log, then resume the operative with `SendMessage`
      carrying the decision.
    - `failed`: read the reason, then resume the operative with guidance, re-dispatch, or escalate.
