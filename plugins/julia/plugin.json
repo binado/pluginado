@@ -7,5 +7,15 @@
         "name": "binado"
     },
     "repository": "https://github.com/binado/pluginado",
-    "license": "MIT"
+    "license": "MIT",
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "Julia",
+                "shortDescription": "Skills for working with Julia, such as benchmarking code with BenchmarkTools.",
+                "developerName": "binado",
+                "category": "Productivity"
+            }
+        }
+    }
 }

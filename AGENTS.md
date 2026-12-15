@@ -11,12 +11,12 @@ This file provides guidance to AI Agents when working with code in this reposito
 
 ## Architecture
 
-The repo is a personal Claude Code plugin marketplace. `.claude-plugin/marketplace.json` lists the plugins in `plugins/`.
+The repo is a personal plugin marketplace for Claude Code, Codex, and Antigravity. `.claude-plugin/marketplace.json` (Claude format) and `.agents/plugins/marketplace.json` (Codex format) list the plugins in `plugins/`.
 
-- **Plugins.** Each `plugins/<name>` is its own plugin with its own `.claude-plugin/plugin.json` manifest (Claude Code) and `plugin.json` manifest (agent-plugins.org schema).
+- **Plugins.** Each `plugins/<name>` is its own plugin with its own `.claude-plugin/plugin.json` manifest (Claude Code) and `plugin.json` manifest (portable agent-plugins.org schema; Codex presentation metadata lives under `extensions.com.openai` there, with no `.codex-plugin/` overlay).
 - **Skills.** Each `plugins/<name>/skills/<skill>/SKILL.md` is one skill. The frontmatter `description` is the trigger text. Helper `scripts/` and `assets/` sit beside SKILL.md and are referenced by relative path from the skill body.
 
 ## Conventions
 
-- When you add or remove a plugin, update `.claude-plugin/marketplace.json` and the plugins table in `README.md`.
+- When you add or remove a plugin, update both marketplace files (`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`) and the plugins table in `README.md`.
 - When you add or remove a skill, update the skills tables in `README.md` and in that plugin's `README.md`.

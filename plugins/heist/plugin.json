@@ -7,5 +7,15 @@
         "name": "binado"
     },
     "repository": "https://github.com/binado/pluginado",
-    "license": "MIT"
+    "license": "MIT",
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "Heist",
+                "shortDescription": "Plan, break down, orchestrate and debrief a feature built as one atomic job of stacked PRs.",
+                "developerName": "binado",
+                "category": "Productivity"
+            }
+        }
+    }
 }

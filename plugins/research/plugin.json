@@ -7,5 +7,15 @@
         "name": "binado"
     },
     "repository": "https://github.com/binado/pluginado",
-    "license": "MIT"
+    "license": "MIT",
+    "extensions": {
+        "com.openai": {
+            "interface": {
+                "displayName": "Research",
+                "shortDescription": "Fetch arXiv papers and sources, and write and compile LaTeX.",
+                "developerName": "binado",
+                "category": "Productivity"
+            }
+        }
+    }
 }

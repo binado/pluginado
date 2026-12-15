@@ -1,0 +1,68 @@
+{
+    "name": "pluginado",
+    "interface": {
+        "displayName": "Pluginado"
+    },
+    "plugins": [
+        {
+            "name": "workflow",
+            "source": {
+                "source": "local",
+                "path": "./plugins/workflow"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Productivity"
+        },
+        {
+            "name": "healthy-repo",
+            "source": {
+                "source": "local",
+                "path": "./plugins/healthy-repo"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Productivity"
+        },
+        {
+            "name": "julia",
+            "source": {
+                "source": "local",
+                "path": "./plugins/julia"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Productivity"
+        },
+        {
+            "name": "heist",
+            "source": {
+                "source": "local",
+                "path": "./plugins/heist"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Productivity"
+        },
+        {
+            "name": "research",
+            "source": {
+                "source": "local",
+                "path": "./plugins/research"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Productivity"
+        }
+    ]
+}
