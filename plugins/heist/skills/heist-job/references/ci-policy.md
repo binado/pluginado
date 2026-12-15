@@ -23,7 +23,8 @@ anything in the final wave.
   change the next task undoes, or ask the user to restructure the tasks.
 - **Orchestrator judges**: merge when every failure is intermediate state, and add a ledger row for
   each failing check.
-- **Ask each time**: ask with `AskUserQuestion`, showing the failing checks, the bucket you put each
+- **Ask each time**: ask with `AskUserQuestion` (Claude Code) or `request_user_input` (Codex),
+  showing the failing checks, the bucket you put each
   one in, and the task expected to fix it. Merge only on approval, and add the ledger rows.
 
 ## Ledger

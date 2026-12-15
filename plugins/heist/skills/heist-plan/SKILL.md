@@ -19,8 +19,10 @@ Read [artifacts.md](../../references/artifacts.md) and [backends.md](../../refer
    Questions must offer options that fit the existing code, not generic ones.
 3. **Interview.** Work through the sections of [DESIGN_TEMPLATE.md](assets/DESIGN_TEMPLATE.md) in
    order. For every open decision:
-   - Ask with `AskUserQuestion`: 2–4 concrete options, the recommended one first and marked
-     `(Recommended)`, each with its trade-off. Batch up to four related questions per call.
+   - Ask with the host's question tool (`AskUserQuestion` in Claude Code, `request_user_input`
+     in Codex; if neither is available, ask in chat and wait): 2–4 concrete options, the
+     recommended one first and marked `(Recommended)`, each with its trade-off. Batch up to
+     three related questions per call.
    - Be eager: ask rather than assume whenever an implementer could reasonably choose differently.
      Names, signatures, error types, defaults, edge-case behaviour and file placement all count.
    - Do not ask what the code or a sensible convention already settles. State the choice instead
@@ -33,8 +35,9 @@ Read [artifacts.md](../../references/artifacts.md) and [backends.md](../../refer
 5. **Draft.** Fill [DESIGN_TEMPLATE.md](assets/DESIGN_TEMPLATE.md). Write public API and types as
    real code in the project's language. The **Open questions** section must be empty. Show the
    draft and ask for changes; iterate until the user approves.
-6. **Pick the backend.** Ask with `AskUserQuestion` where to publish: local markdown, GitHub issue,
-   or Linear issue. Follow [backends.md](../../references/backends.md) for the chosen one.
+6. **Pick the backend.** Ask with `AskUserQuestion` (Claude Code) or `request_user_input`
+   (Codex) where to publish: local markdown, GitHub issue, or Linear issue. Follow
+   [backends.md](../../references/backends.md) for the chosen one.
 7. **Publish** and give the user the path, issue URL or issue ID.
 8. **Hand off.** Offer to run `heist-crew` now in this session, or tell the user they can run
    `/heist-crew <reference>` later in a fresh one.

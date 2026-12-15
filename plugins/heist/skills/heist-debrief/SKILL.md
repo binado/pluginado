@@ -35,7 +35,8 @@ Read [artifacts.md](../../references/artifacts.md) and [backends.md](../../refer
    ledger unpaid, CI red, behaviour missing), `major`, `minor`. Write the report from
    [DEBRIEF_TEMPLATE.md](assets/DEBRIEF_TEMPLATE.md).
 6. **Triage with the user.** Show the report. For each blocker and major finding, ask with
-   `AskUserQuestion`: fix now (here, on the integration branch, via a small PR), add as follow-up
+   `AskUserQuestion` (Claude Code) or `request_user_input` (Codex): fix now (here, on the
+   integration branch, via a small PR), add as follow-up
    tasks for another `heist-job` run, or accept (with a reason, recorded in the report). Group
    similar findings so the user answers a handful of questions, not dozens.
 7. **Fix or extend.** Apply "fix now" items through normal PRs into the merge target. For
