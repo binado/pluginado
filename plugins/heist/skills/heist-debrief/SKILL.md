@@ -25,7 +25,9 @@ Read [artifacts.md](../../references/artifacts.md) and [backends.md](../../refer
    (`gh pr create --draft --base <default> --head heist/<slug>`) so remote CI runs on it.
 4. **Audit in parallel.** Spawn these together:
    - `heist:heist-auditor` with the design doc, the epic, the task list and the diff range. It
-     checks conformance to the design, the ledger and intermediate-state leftovers.
+     checks conformance to the design, the ledger and intermediate-state leftovers. On a host
+     with no such agent type, spawn a general subagent with the plugin's
+     `agents/heist-auditor.md` as its instructions instead.
    - Quality lenses over the same diff: the `pr-review-toolkit` agents (code, tests, silent
      failures, types, comments, simplification) or the `review-pr` skill, whichever is available.
      If neither is, review those aspects yourself.

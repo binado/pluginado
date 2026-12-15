@@ -39,7 +39,10 @@ Read before starting:
    brief so operatives do not each rediscover them.
 5. **Dispatch the ready tasks** (see git-topology.md for readiness), up to the parallelism limit.
    For each one, spawn the `heist-operative` agent (`heist:heist-operative`) with
-   `isolation: "worktree"`, in the background, with this brief:
+   `isolation: "worktree"`, in the background, with this brief. On a host with no
+   such agent type (Codex plugins cannot bundle agents), spawn a general
+   subagent instead and give it the plugin's `agents/heist-operative.md` as its
+   instructions, then this brief:
    - the task's full text and reference, and the design doc's reference (full text for the local
      backend)
    - the branch name, the branch to start from, and the PR base
