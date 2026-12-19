@@ -19,8 +19,16 @@ function parseSkill(text) {
   return { meta, body: match[2].replace(/^\n/, "") }
 }
 
+// Only a missing path means "nothing here". Anything else (EACCES, EIO, ...)
+// is rethrown so a broken install fails loudly instead of dropping skills.
+function isMissing(err) {
+  return err?.code === "ENOENT"
+}
+
 // Every plugins/<plugin>/skills/<skill>/SKILL.md is one skill. The id is
-// the directory name, matching filesystem skill discovery.
+// namespaced as `<plugin>:<skill>`, the same form Claude Code gives plugin
+// skills, so two plugins can each ship a skill with the same directory name.
+// The `name` stays the frontmatter name, which the skill bodies refer to.
 async function discover() {
   const skills = []
   const pluginsDir = path.join(root, "plugins")
@@ -30,8 +38,9 @@ async function discover() {
     let entries
     try {
       entries = await readdir(skillsDir, { withFileTypes: true })
-    } catch {
-      continue
+    } catch (err) {
+      if (isMissing(err)) continue
+      throw err
     }
     for (const entry of entries) {
       if (!entry.isDirectory()) continue
@@ -39,12 +48,13 @@ async function discover() {
       let text
       try {
         text = await readFile(file, "utf8")
-      } catch {
-        continue
+      } catch (err) {
+        if (isMissing(err)) continue
+        throw err
       }
       const { meta, body } = parseSkill(text)
       skills.push({
-        id: entry.name,
+        id: `${plugin.name}:${entry.name}`,
         name: meta.name ?? entry.name,
         description: meta.description ?? "",
         noAutoInvoke: meta["disable-model-invocation"] === "true",
@@ -62,8 +72,9 @@ export default Plugin.define({
     const skills = await discover()
     await ctx.skill.transform((editor) => {
       for (const skill of skills) {
-        // Filesystem discovery (e.g. ~/.agents/skills) may already have
-        // registered this id; registering twice is an error, so skip.
+        // Ids are `<plugin>:<skill>`, so this only fires if something else
+        // already registered the same id. Keep that one rather than add a
+        // second skill under it.
         if (editor.get(skill.id)) continue
         editor.add({
           id: Skill.ID.make(skill.id),
