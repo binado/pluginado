@@ -1,0 +1,24 @@
+{
+  "name": "opencode-pluginado",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenCode plugin bundling every pluginado skill (plugins/*/skills/*) as native OpenCode skills.",
+  "exports": {
+    ".": "./opencode/index.ts"
+  },
+  "files": [
+    "opencode",
+    "plugins"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
