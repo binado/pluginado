@@ -25,7 +25,7 @@ claude plugin add workflow@pluginado
 opencode plugin add github:binado/pluginado
 ```
 
-The root `package.json` + `opencode/index.js` form a single OpenCode plugin
+The root `package.json` + `opencode/index.ts` form a single OpenCode plugin
 that registers every `plugins/*/skills/*` skill as a native OpenCode skill
 at load, with the id `<plugin>:<skill>` (e.g. `workflow:handoff-read`).
 Update with `opencode plugin update`.
