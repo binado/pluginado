@@ -19,6 +19,16 @@ claude plugin marketplace add binado/pluginado
 claude plugin add workflow@pluginado
 ```
 
+### opencode
+
+```sh
+opencode plugin add github:binado/pluginado
+```
+
+The root `package.json` + `opencode/index.js` form a single OpenCode plugin
+that registers every `plugins/*/skills/*` skill as a native OpenCode skill
+at load. Update with `opencode plugin update`.
+
 (please don't mind the cacophony)
 
 ## Plugins
