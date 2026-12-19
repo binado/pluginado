@@ -30,7 +30,7 @@ Artifacts are published where you choose: local markdown (`.heist/<slug>/`), Git
 | Skill | Description |
 | --- | --- |
 | [heist-plan](skills/heist-plan/SKILL.md) | Design a feature through a question-driven interview and publish a design doc that leaves no decision open. |
-| [heist-crew](skills/heist-crew/SKILL.md) | Break a design doc into PR-sized tasks with a dependency graph and waves, and publish them under an epic. |
+| [heist-crew](skills/heist-crew/SKILL.md) | Review a design doc's brittle points with the user, then break it into PR-sized tasks with a dependency graph and waves, and publish them under an epic. |
 | [heist-job](skills/heist-job/SKILL.md) | Orchestrate operatives in worktrees to implement, PR (stacked), CI-watch and squash-merge every task. |
 | [heist-debrief](skills/heist-debrief/SKILL.md) | Audit the merged feature against its design, ledger and quality lenses, then open the final PR. |
 
